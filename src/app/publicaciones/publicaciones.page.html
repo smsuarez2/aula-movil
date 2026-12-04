@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio" text="Inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Publicaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-button expand="block" [disabled]="cargando()" (click)="cargar()">
+    Actualizar
+  </ion-button>
+
+  @if (cargando()) {
+    <div class="centro">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando publicaciones...</p>
+    </div>
+  } @else if (error()) {
+    <div class="centro">
+      <p>No se pudieron cargar las publicaciones. Revisa tu conexión.</p>
+    </div>
+  } @else {
+    @for (p of publicaciones(); track p.id) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-subtitle>Publicación {{ p.id }} · Usuario {{ p.userId }}</ion-card-subtitle>
+          <ion-card-title>{{ p.title }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>{{ p.body }}</ion-card-content>
+      </ion-card>
+    } @empty {
+      <p>No hay publicaciones disponibles.</p>
+    }
+  }
+
+</ion-content>

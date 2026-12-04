@@ -1,0 +1,197 @@
+<app-header tema="Clima actual"></app-header>
+
+<ion-content class="ion-padding">
+  <main class="clima-page">
+    <!-- Encabezado de la página -->
+    <section class="encabezado">
+      <span class="etiqueta-seccion"> MONITOREO METEOROLÓGICO </span>
+
+      <h1>Clima en Ecuador</h1>
+
+      <p>Consulta las condiciones actuales de las principales ciudades.</p>
+    </section>
+
+    <!-- RESULTADO METEOROLÓGICO -->
+    <section class="resultado-clima">
+      @if (cargando()) {
+
+      <!-- Estado de carga -->
+      <div class="estado estado-carga" role="status">
+        <ion-spinner name="crescent"></ion-spinner>
+
+        <strong> Consultando {{ ciudadSeleccionada().nombre }} </strong>
+
+        <p>Estamos obteniendo la información meteorológica.</p>
+      </div>
+
+      } @else if (mensajeError()) {
+
+      <!-- Estado de error -->
+      <div class="estado estado-error" role="alert">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+
+        <h2>No pudimos obtener el clima</h2>
+
+        <p>{{ mensajeError() }}</p>
+
+        <ion-button fill="outline" size="default" (click)="consultarClima()">
+          <ion-icon slot="start" name="refresh-outline"> </ion-icon>
+
+          Reintentar
+        </ion-button>
+      </div>
+
+      } @else if (clima(); as datos) {
+
+      <!-- Tarjeta principal -->
+      <ion-card class="clima-card">
+        <div class="clima-resumen">
+          <div class="clima-informacion">
+            <span class="etiqueta-seccion"> CONDICIONES ACTUALES </span>
+
+            <h2>{{ ciudadSeleccionada().nombre }}</h2>
+
+            <p class="provincia">
+              {{ ciudadSeleccionada().provincia }}, Ecuador
+            </p>
+
+            <div class="temperatura">
+              {{ datos.current.temperature_2m }}
+              <span> {{ datos.current_units.temperature_2m }} </span>
+            </div>
+
+            <div class="condicion-clima">
+              <ion-icon [name]="iconoClima(datos.current.weather_code)">
+              </ion-icon>
+
+              <span> {{ descripcionClima(datos.current.weather_code) }} </span>
+            </div>
+          </div>
+
+          <!-- Icono dinámico -->
+          <div class="icono-clima">
+            <ion-icon [name]="iconoClima(datos.current.weather_code)">
+            </ion-icon>
+          </div>
+        </div>
+
+        <ion-card-content class="clima-contenido">
+          <!-- Indicadores meteorológicos -->
+          <ion-grid class="metricas-grid">
+            <ion-row>
+              <ion-col size="6">
+                <div class="metrica">
+                  <div class="metrica-icono humedad">
+                    <ion-icon name="water-outline"></ion-icon>
+                  </div>
+
+                  <div class="metrica-info">
+                    <span>Humedad</span>
+
+                    <strong>
+                      {{ datos.current.relative_humidity_2m }} {{
+                      datos.current_units.relative_humidity_2m }}
+                    </strong>
+                  </div>
+                </div>
+              </ion-col>
+
+              <ion-col size="6">
+                <div class="metrica">
+                  <div class="metrica-icono sensacion">
+                    <ion-icon name="thermometer-outline"></ion-icon>
+                  </div>
+
+                  <div class="metrica-info">
+                    <span>Sensación térmica</span>
+
+                    <strong>
+                      {{ datos.current.apparent_temperature }} {{
+                      datos.current_units.apparent_temperature }}
+                    </strong>
+                  </div>
+                </div>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+
+          <!-- Actualización -->
+          <div class="clima-pie">
+            <p>
+              <ion-icon name="time-outline"></ion-icon>
+
+              Dato meteorológico: {{ datos.current.time }}
+            </p>
+
+            <ion-button fill="clear" size="small" (click)="consultarClima()">
+              <ion-icon slot="start" name="refresh-outline"> </ion-icon>
+
+              Actualizar
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      } @else {
+
+      <div class="estado">
+        <p>Selecciona una ciudad para consultar su clima.</p>
+      </div>
+
+      }
+    </section>
+
+    <!-- SELECTOR DE CIUDADES -->
+    <section class="seccion-ciudades">
+      <div class="titulo-seccion">
+        <div>
+          <span class="etiqueta-seccion"> EXPLORAR UBICACIONES </span>
+
+          <h2>Otras ciudades</h2>
+
+          <p>Selecciona una ciudad para actualizar la información.</p>
+        </div>
+
+        <span class="contador-ciudades"> {{ ciudades.length }} ciudades </span>
+      </div>
+
+      <ion-list class="lista-ciudades" inset="true" lines="none">
+        <ion-list-header>
+          <ion-label>Ciudades disponibles</ion-label>
+        </ion-list-header>
+
+        @for (ciudad of ciudades; track ciudad.id) {
+
+        <ion-item
+          button
+          detail="false"
+          class="ciudad-item"
+          [class.ciudad-activa]="ciudadSeleccionada().id === ciudad.id"
+          [attr.aria-current]="ciudadSeleccionada().id === ciudad.id ? 'true' : null"
+          [attr.aria-label]="'Consultar clima de ' + ciudad.nombre"
+          (click)="seleccionarCiudad(ciudad)"
+        >
+          <ion-icon slot="start" name="location-outline"> </ion-icon>
+
+          <ion-label>
+            <h3>{{ ciudad.nombre }}</h3>
+
+            <p>{{ ciudad.provincia }}</p>
+          </ion-label>
+
+          @if (ciudadSeleccionada().id === ciudad.id) {
+
+          <ion-badge color="primary" slot="end"> Seleccionada </ion-badge>
+
+          } @else {
+
+          <ion-note slot="end"> Consultar </ion-note>
+
+          }
+        </ion-item>
+
+        }
+      </ion-list>
+    </section>
+  </main>
+</ion-content>

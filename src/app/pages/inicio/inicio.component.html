@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar class="barra">
+    <ion-title>Aula Móvil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="inicio">
+
+    <section class="bienvenida">
+      <h1>Bienvenido a Aula Móvil</h1>
+      <p>Aprende programación mediante cursos prácticos.</p>
+    </section>
+
+    <nav class="menu">
+      @for (o of opciones; track o.ruta) {
+        <ion-button
+          expand="block"
+          class="boton"
+          [attr.data-color]="o.color"
+          [routerLink]="[o.ruta]">
+          <ion-icon [name]="o.icono" slot="start"></ion-icon>
+          {{ o.texto }}
+        </ion-button>
+      }
+    </nav>
+
+  </main>
+</ion-content>

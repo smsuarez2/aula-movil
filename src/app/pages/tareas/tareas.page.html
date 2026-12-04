@@ -1,0 +1,76 @@
+<app-header tema="Mis tareas"></app-header>
+
+<ion-content>
+  <main class="tareas">
+
+    @if (cargando()) {
+      <div class="centro">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Cargando tus tareas...</p>
+      </div>
+    } @else {
+
+      <ion-card class="tarjeta">
+        <ion-card-header>
+          <ion-card-title>Nueva tarea</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="formulario">
+            <ion-input
+              placeholder="Ej: Estudiar para la exposición"
+              fill="outline"
+              [value]="nuevoTexto()"
+              (ionInput)="escribir($event)"
+              (keyup.enter)="agregar()">
+            </ion-input>
+            <ion-button class="boton-tareas" (click)="agregar()">
+              <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      @if (error()) {
+        <p class="error">No se pudieron guardar los cambios en el dispositivo.</p>
+      }
+
+      <ion-card class="tarjeta">
+        <ion-card-header>
+          <ion-card-title>Mi lista</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-progress-bar class="barra" [value]="progreso()"></ion-progress-bar>
+          <p class="resumen">{{ completadas() }} de {{ tareas().length }} completadas</p>
+
+          @if (tareas().length > 0) {
+            <ion-list lines="full">
+              @for (t of tareas(); track t.id) {
+                <ion-item>
+                  <ion-checkbox
+                    [checked]="t.completada"
+                    [class.hecha]="t.completada"
+                    (ionChange)="marcar(t, $event)">
+                    {{ t.texto }}
+                  </ion-checkbox>
+                  <ion-button slot="end" fill="clear" color="medium" (click)="eliminar(t)">
+                    <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+                  </ion-button>
+                </ion-item>
+              }
+            </ion-list>
+
+            @if (completadas() > 0) {
+              <ion-button fill="clear" class="limpiar" (click)="limpiarCompletadas()">
+                Borrar completadas
+              </ion-button>
+            }
+          } @else {
+            <p class="pista">Aún no tienes tareas. Escribe una arriba y pulsa +.</p>
+          }
+        </ion-card-content>
+      </ion-card>
+
+    }
+
+  </main>
+</ion-content>

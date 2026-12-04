@@ -1,0 +1,440 @@
+:host {
+  display: block;
+}
+
+.clima-page {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+// ENCABEZADO
+
+.encabezado {
+  margin: 10px 2px 22px;
+
+  h1 {
+    font-size: 1.55rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    margin: 8px 0 5px;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.etiqueta-seccion {
+  display: block;
+  color: var(--ion-color-primary);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+}
+
+// TARJETA PRINCIPAL
+
+.clima-card {
+  margin: 0;
+  border-radius: 20px;
+  overflow: hidden;
+
+  border: 1px solid var(--ion-color-step-150);
+  background: var(--ion-card-background, var(--ion-background-color));
+
+  box-shadow: 0 8px 24px rgba(20, 40, 55, 0.07);
+}
+
+.clima-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 23px 20px;
+
+  background: color-mix(
+    in srgb,
+    var(--ion-color-primary) 8%,
+    var(--ion-background-color)
+  );
+}
+
+.clima-informacion {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    font-size: 1.45rem;
+    font-weight: 750;
+    margin: 10px 0 2px;
+    color: var(--ion-text-color);
+  }
+
+  .provincia {
+    font-size: 0.85rem;
+    margin: 0;
+    color: var(--ion-color-medium);
+  }
+}
+
+.temperatura {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+
+  margin: 17px 0 8px;
+
+  font-size: clamp(3rem, 12vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  line-height: 1;
+
+  color: var(--ion-text-color);
+
+  span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    margin-top: 5px;
+  }
+}
+
+.condicion-clima {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--ion-color-primary);
+  font-size: 0.9rem;
+  font-weight: 650;
+
+  ion-icon {
+    font-size: 19px;
+  }
+}
+
+.icono-clima {
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: color-mix(in srgb, var(--ion-color-primary) 12%, transparent);
+
+  ion-icon {
+    font-size: 48px;
+    color: var(--ion-color-primary);
+  }
+}
+
+// MÉTRICAS
+
+.clima-contenido {
+  padding: 8px 14px 14px;
+}
+
+.metricas-grid {
+  --ion-grid-padding: 0;
+}
+
+.metricas-grid ion-col {
+  padding: 6px;
+}
+
+.metrica {
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px;
+
+  background: var(--ion-background-color);
+  border: 1px solid var(--ion-color-step-100);
+  border-radius: 14px;
+}
+
+.metrica-icono {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.humedad {
+  color: #3985b6;
+
+  background: color-mix(in srgb, #3985b6 12%, transparent);
+}
+
+.sensacion {
+  color: #bd8740;
+
+  background: color-mix(in srgb, #bd8740 12%, transparent);
+}
+
+.metrica-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  span {
+    font-size: 0.72rem;
+    color: var(--ion-color-medium);
+  }
+
+  strong {
+    font-size: 1rem;
+    font-weight: 750;
+    color: var(--ion-text-color);
+  }
+}
+
+// PIE DE TARJETA
+
+.clima-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 12px;
+  padding-top: 11px;
+
+  border-top: 1px solid var(--ion-color-step-100);
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin: 0;
+    font-size: 0.72rem;
+    color: var(--ion-color-medium);
+  }
+
+  p ion-icon {
+    font-size: 15px;
+  }
+
+  ion-button {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+}
+
+// ESTADOS DE LA CONSULTA
+
+.estado {
+  min-height: 190px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 25px;
+
+  border: 1px solid var(--ion-color-step-150);
+  border-radius: 18px;
+  text-align: center;
+
+  p {
+    font-size: 0.88rem;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.estado-carga {
+  ion-spinner {
+    width: 36px;
+    height: 36px;
+    color: var(--ion-color-primary);
+  }
+
+  strong {
+    font-size: 0.95rem;
+  }
+}
+
+.estado-error {
+  background: color-mix(
+    in srgb,
+    var(--ion-color-danger) 5%,
+    var(--ion-background-color)
+  );
+
+  ion-icon {
+    font-size: 36px;
+    color: var(--ion-color-danger);
+  }
+
+  h2 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+}
+
+// SELECTOR DE CIUDADES
+
+.seccion-ciudades {
+  margin-top: 30px;
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin: 0 2px 15px;
+
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 750;
+    margin: 7px 0 4px;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    font-size: 0.82rem;
+    color: var(--ion-color-medium);
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+.contador-ciudades {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--ion-color-medium);
+  padding-bottom: 2px;
+}
+
+.lista-ciudades {
+  margin: 0;
+
+  padding: 4px 8px;
+
+  border: 1px solid var(--ion-color-step-150);
+  border-radius: 17px;
+
+  background: var(--ion-card-background, var(--ion-background-color));
+}
+
+.lista-ciudades ion-list-header {
+  min-height: 40px;
+
+  ion-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ion-color-medium);
+    letter-spacing: 0.04em;
+  }
+}
+
+.ciudad-item {
+  --background: transparent;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  --min-height: 67px;
+
+  --border-color: transparent;
+
+  margin: 3px 0;
+
+  ion-icon[slot="start"] {
+    font-size: 19px;
+    color: var(--ion-color-medium);
+    margin-right: 13px;
+  }
+
+  h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    font-size: 0.76rem;
+    color: var(--ion-color-medium);
+    margin-top: 4px;
+  }
+
+  ion-note {
+    font-size: 0.74rem;
+  }
+}
+
+.ciudad-item::part(native) {
+  border-radius: 12px;
+}
+
+.ciudad-activa {
+  --background: color-mix(
+    in srgb,
+    var(--ion-color-primary) 8%,
+    var(--ion-background-color)
+  );
+
+  ion-icon[slot="start"] {
+    color: var(--ion-color-primary);
+  }
+}
+
+// AJUSTES PARA PANTALLAS PEQUEÑAS
+
+@media (max-width: 380px) {
+  .icono-clima {
+    width: 64px;
+    height: 64px;
+
+    ion-icon {
+      font-size: 38px;
+    }
+  }
+
+  .clima-resumen {
+    padding: 19px 15px;
+  }
+
+  .metrica {
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .metrica-icono {
+    width: 30px;
+    height: 30px;
+  }
+
+  .metrica-info strong {
+    font-size: 0.88rem;
+  }
+}

@@ -1,0 +1,165 @@
+<ion-header>
+  <ion-toolbar class="barra">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio" text="Inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Selectores de archivo ocultos: los abren los botones con lápiz -->
+  <input #archivoFoto type="file" accept="image/*" hidden
+         (change)="cambiarImagen($event, 'foto')" />
+  <input #archivoPortada type="file" accept="image/*" hidden
+         (change)="cambiarImagen($event, 'portada')" />
+
+  <section class="portada" [style.background-image]="portadaCss">
+
+    <button type="button" class="lapiz lapiz-portada" aria-label="Cambiar portada"
+            (click)="archivoPortada.click()">
+      <ion-icon name="image-outline"></ion-icon>
+    </button>
+
+    <div class="foto-contenedor">
+      <ion-avatar class="avatar">
+        <img alt="Foto de perfil" [src]="fotoMostrar" />
+      </ion-avatar>
+      <button type="button" class="lapiz lapiz-foto" aria-label="Cambiar foto de perfil"
+              (click)="archivoFoto.click()">
+        <ion-icon name="create-outline"></ion-icon>
+      </button>
+    </div>
+
+    <h1>{{ usuario.nombre }}</h1>
+    <p>{{ usuario.carrera }}</p>
+    <ion-chip color="light">
+      <ion-icon name="ribbon-outline"></ion-icon>
+      <ion-label>{{ usuario.nivel }}</ion-label>
+    </ion-chip>
+  </section>
+
+  <ion-grid class="estadisticas">
+    <ion-row>
+      @for (e of estadisticas; track e.etiqueta) {
+        <ion-col size="4">
+          <div class="dato">
+            <strong>{{ e.valor }}</strong>
+            <span>{{ e.etiqueta }}</span>
+          </div>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Mi progreso</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-progress-bar class="progreso" [value]="usuario.avance"></ion-progress-bar>
+      <p class="texto-progreso">Has completado el {{ usuario.avance * 100 }}% de tus cursos.</p>
+    </ion-card-content>
+  </ion-card>
+
+  @if (editando) {
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="color-palette-outline"></ion-icon>
+          Apariencia
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="subtitulo">Color del tema</p>
+        <div class="paleta">
+          @for (t of temas; track t.id) {
+            <button type="button" class="color"
+                    [style.background]="t.base"
+                    [class.activo]="t.id === usuario.tema"
+                    [attr.aria-label]="t.nombre"
+                    (click)="elegirTema(t.id)"></button>
+          }
+        </div>
+
+        <p class="subtitulo">Imágenes</p>
+        <ion-button expand="block" fill="outline" class="boton-tema-borde"
+                    (click)="archivoFoto.click()">
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Cambiar foto de perfil
+        </ion-button>
+        <ion-button expand="block" fill="outline" class="boton-tema-borde"
+                    (click)="archivoPortada.click()">
+          <ion-icon name="image-outline" slot="start"></ion-icon>
+          Cambiar portada
+        </ion-button>
+        @if (usuario.portada) {
+          <ion-button expand="block" fill="clear" color="medium" (click)="quitarPortada()">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Quitar portada
+          </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Editar información</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-input label="Nombre" labelPlacement="floating" fill="outline"
+                   [(ngModel)]="usuario.nombre"></ion-input>
+        <ion-input label="Carrera" labelPlacement="floating" fill="outline"
+                   [(ngModel)]="usuario.carrera"></ion-input>
+        <ion-input label="Correo" labelPlacement="floating" fill="outline" type="email"
+                   [(ngModel)]="usuario.email"></ion-input>
+        <ion-input label="Teléfono" labelPlacement="floating" fill="outline" type="tel"
+                   [(ngModel)]="usuario.telefono"></ion-input>
+        <ion-input label="Institución" labelPlacement="floating" fill="outline"
+                   [(ngModel)]="usuario.institucion"></ion-input>
+        <ion-input label="Ciudad" labelPlacement="floating" fill="outline"
+                   [(ngModel)]="usuario.ciudad"></ion-input>
+
+        <ion-button expand="block" class="boton-tema" (click)="guardar()">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Guardar cambios
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+  } @else {
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Información personal</ion-card-title>
+      </ion-card-header>
+      <ion-list lines="full">
+        @for (d of datos; track d.titulo) {
+          <ion-item>
+            <ion-icon [name]="d.icono" slot="start" class="icono-tema"></ion-icon>
+            <ion-label>
+              <h3>{{ d.titulo }}</h3>
+              <p>{{ d.valor }}</p>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-card>
+
+    <div class="acciones ion-padding">
+      <ion-button expand="block" class="boton-tema" (click)="editando = true">
+        <ion-icon name="create-outline" slot="start"></ion-icon>
+        Editar perfil
+      </ion-button>
+      <ion-button expand="block" fill="outline" class="boton-tema-borde"
+                  [routerLink]="['/cursos']">
+        <ion-icon name="book-outline" slot="start"></ion-icon>
+        Ver mis cursos
+      </ion-button>
+    </div>
+
+  }
+
+</ion-content>

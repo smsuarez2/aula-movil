@@ -1,0 +1,50 @@
+<app-header tema="Productos"></app-header>
+
+<ion-content>
+  <main class="catalogo">
+
+    @if (cargando()) {
+      <div class="centro">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Cargando productos...</p>
+      </div>
+    } @else if (error()) {
+      <div class="centro">
+        <p>No se pudieron cargar los productos. Revisa tu conexión.</p>
+        <ion-button class="boton-pastel" (click)="cargar()">Reintentar</ion-button>
+      </div>
+    } @else {
+      <ion-grid>
+        <ion-row>
+          @for (p of productos(); track p.id) {
+            <ion-col size="6" size-md="4" size-lg="3">
+              <ion-card class="producto">
+                <img [src]="p.thumbnail" [alt]="p.title" />
+
+                <ion-card-header>
+                  <span class="categoria">{{ p.category }}</span>
+                  <ion-card-title>{{ p.title }}</ion-card-title>
+                </ion-card-header>
+
+                <ion-card-content>
+                  <p class="precio">{{ p.price | currency }}</p>
+                  <p class="calificacion">★ {{ p.rating }}</p>
+                  <ion-button
+                    expand="block"
+                    size="small"
+                    class="boton-pastel"
+                    [routerLink]="['/productos', p.id]">
+                    Ver detalle
+                  </ion-button>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          } @empty {
+            <p>No hay productos disponibles.</p>
+          }
+        </ion-row>
+      </ion-grid>
+    }
+
+  </main>
+</ion-content>

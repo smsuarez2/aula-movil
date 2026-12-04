@@ -1,0 +1,52 @@
+ion-content {
+  --background: linear-gradient(180deg, #fdf2f8 0%, #eef2ff 100%);
+}
+
+.barra {
+  --background: #e9d5ff;
+  --color: #5b21b6;
+}
+
+.inicio {
+  padding: 24px 16px;
+}
+
+.bienvenida {
+  margin-bottom: 24px;
+  padding: 24px 20px;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 6px 18px rgba(167, 139, 250, 0.2);
+  text-align: center;
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+    color: #5b21b6;
+  }
+
+  p {
+    margin: 0;
+    color: #6b7280;
+  }
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.boton {
+  --border-radius: 18px;
+  --box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  height: 56px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.boton[data-color='lavanda'] { --background: #ddd6fe; --color: #5b21b6; }
+.boton[data-color='rosa']    { --background: #fbcfe8; --color: #9d174d; }
+.boton[data-color='cielo']   { --background: #bae6fd; --color: #075985; }
+.boton[data-color='menta']   { --background: #bbf7d0; --color: #166534; }
+.boton[data-color='durazno'] { --background: #fed7aa; --color: #9a3412; }

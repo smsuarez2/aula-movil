@@ -1,0 +1,153 @@
+:host {
+  /* Valores por defecto; el .ts los reemplaza según el tema elegido */
+  --tema: #d6336c;
+  --tema-claro: #ff7eb6;
+  --tema-oscuro: #a61e4d;
+}
+
+.barra {
+  --background: var(--tema);
+  --color: #fff;
+}
+
+ion-back-button {
+  --color: #fff;
+}
+
+.portada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 48px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--tema-claro), var(--tema-oscuro));
+  background-size: cover;
+  background-position: center;
+  border-radius: 0 0 28px 28px;
+  text-align: center;
+
+  h1 { margin: 12px 0 4px; font-size: 1.6rem; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+  p  { margin: 0 0 8px; opacity: 0.95; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+}
+
+.foto-contenedor {
+  position: relative;
+}
+
+.avatar {
+  width: 104px;
+  height: 104px;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+  img { object-fit: cover; }
+}
+
+/* Botones redondos con lápiz */
+.lapiz {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--tema);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.lapiz-foto {
+  position: absolute;
+  right: -4px;
+  bottom: 0;
+}
+
+.lapiz-portada {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.estadisticas {
+  margin-top: -28px;
+  padding: 0 8px;
+}
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 4px;
+  background: var(--ion-card-background, #fff);
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+  strong { font-size: 1.4rem; color: var(--tema); }
+  span   { font-size: 0.8rem; color: var(--ion-color-medium); }
+}
+
+.progreso {
+  --progress-background: var(--tema);
+}
+
+.texto-progreso {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+.icono-tema {
+  color: var(--tema);
+}
+
+.boton-tema {
+  --background: var(--tema);
+  --background-activated: var(--tema-oscuro);
+}
+
+.boton-tema-borde {
+  --border-color: var(--tema);
+  --color: var(--tema);
+}
+.boton[data-color='limon'] { --background: #fef08a; --color: #854d0e; }
+
+/* Paleta de colores */
+.subtitulo {
+  margin: 4px 0 8px;
+  font-weight: 600;
+}
+
+.paleta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.color {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+  &.activo {
+    border-color: var(--ion-text-color, #000);
+    transform: scale(1.12);
+  }
+}
+
+ion-input {
+  margin-bottom: 12px;
+  --highlight-color-focused: var(--tema);
+}
+
+.acciones ion-button + ion-button {
+  margin-top: 8px;
+}

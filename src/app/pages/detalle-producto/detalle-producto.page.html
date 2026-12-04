@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar class="barra">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/productos" text="Catálogo"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del producto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="detalle">
+
+    @if (cargando()) {
+      <div class="centro">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Cargando producto...</p>
+      </div>
+    } @else if (error()) {
+      <div class="centro">
+        <p>No se pudo cargar el producto. Revisa tu conexión o intenta de nuevo.</p>
+        <ion-button class="boton-pastel" (click)="cargar()">Reintentar</ion-button>
+      </div>
+    } @else if (producto(); as p) {
+      <ion-card class="tarjeta">
+        <img [src]="p.images[0] ?? p.thumbnail" [alt]="p.title" />
+
+        <ion-card-header>
+          <span class="categoria">{{ p.category }}</span>
+          <ion-card-title>{{ p.title }}</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <p class="precio">{{ p.price | currency }}</p>
+
+          <div class="datos">
+            <span class="dato calificacion">★ {{ p.rating }}</span>
+            @if (p.stock > 0) {
+              <span class="dato stock">Stock disponible: {{ p.stock }}</span>
+            } @else {
+              <span class="dato agotado">Agotado</span>
+            }
+          </div>
+
+          <h3>Descripción</h3>
+          <p class="descripcion">{{ p.description }}</p>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <ion-button expand="block" class="boton-pastel volver" [routerLink]="['/productos']">
+      Volver al catálogo
+    </ion-button>
+
+  </main>
+</ion-content>

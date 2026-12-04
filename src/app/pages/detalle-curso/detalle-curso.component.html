@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detalle del curso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (curso) {
+    <h1>{{ curso.titulo }}</h1>
+    <p>{{ curso.descripcion }}</p>
+    <p>Duración: {{ curso.duracion }}</p>
+    <p>Nivel: {{ curso.nivel }}</p>
+    <p>Identificador: {{ curso.id }}</p>
+  } @else {
+    <p>El curso solicitado no existe.</p>
+  }
+
+  <ion-button fill="outline" [routerLink]="['/cursos']">
+    Volver al catálogo
+  </ion-button>
+</ion-content>

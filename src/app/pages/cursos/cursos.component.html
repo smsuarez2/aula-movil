@@ -1,0 +1,40 @@
+<p>
+  <ion-header>
+  <ion-toolbar>
+    <ion-title>Catálogo de cursos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @for (curso of cursos; track curso.id) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          {{ curso.titulo }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>{{ curso.descripcion }}</p>
+        <p>Duración: {{ curso.duracion }}</p>
+        <p>Nivel: {{ curso.nivel }}</p>
+
+        <ion-button
+          [routerLink]="['/cursos', curso.id]">
+          Ver detalle
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  } @empty {
+    <p>No existen cursos disponibles.</p>
+  }
+
+  <ion-button
+    fill="outline"
+    [routerLink]="['/inicio']">
+    Volver al inicio
+  </ion-button>
+
+</ion-content>
+</p>

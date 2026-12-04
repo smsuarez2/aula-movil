@@ -1,0 +1,231 @@
+<app-header tema="EcoClasifica"></app-header>
+
+<ion-content>
+  <main class="eco">
+
+    @if (cargando()) {
+      <div class="centro">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Cargando recomendaciones...</p>
+      </div>
+    } @else if (error()) {
+      <div class="centro">
+        <p>No se pudieron cargar las recomendaciones. Intenta de nuevo.</p>
+        <ion-button class="boton-eco" (click)="cargar()">Reintentar</ion-button>
+      </div>
+    } @else if (datos(); as d) {
+
+      <ion-segment class="vistas" [scrollable]="true" [value]="vista()" (ionChange)="cambiarVista($event)">
+        <ion-segment-button value="aprender">
+          <ion-label>Aprender</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="buscar">
+          <ion-label>Buscar</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="quiz">
+          <ion-label>Quiz</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="progreso">
+          <ion-label>Mi progreso</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      @switch (vista()) {
+
+        @case ('aprender') {
+          <section class="problema">
+            <h1>{{ d.problema.titulo }}</h1>
+            <p>{{ d.problema.descripcion }}</p>
+            <p class="cifra">{{ d.problema.cifra }}</p>
+          </section>
+
+          <h2 class="subtitulo">¿Qué vas a separar?</h2>
+          <div class="categorias">
+            @for (c of d.categorias; track c.id) {
+              <button
+                type="button"
+                class="categoria"
+                [style.background]="c.color"
+                [class.activa]="seleccionada()?.id === c.id"
+                (click)="seleccionar(c)">
+                <ion-icon [name]="c.icono"></ion-icon>
+                <span>{{ c.nombre }}</span>
+              </button>
+            }
+          </div>
+
+          @if (seleccionada(); as s) {
+            <ion-card class="detalle">
+              <ion-card-header>
+                <ion-card-title>{{ s.nombre }}</ion-card-title>
+              </ion-card-header>
+              <ion-card-content>
+                <p class="etiqueta">Dónde va</p>
+                <p class="contenedor">{{ s.contenedor }}</p>
+
+                <p class="etiqueta">Ejemplos</p>
+                <ul>
+                  @for (e of s.ejemplos; track e) {
+                    <li>{{ e }}</li>
+                  }
+                </ul>
+
+                <div class="accion">
+                  <p class="etiqueta">Tu acción</p>
+                  <p>{{ s.accion }}</p>
+                </div>
+
+                <p class="dato">💡 {{ s.dato }}</p>
+
+                @if (compromisos().includes(s.id)) {
+                  <p class="gracias">
+                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+                    ¡Listo! Te comprometiste con: {{ s.accion }}
+                  </p>
+                } @else {
+                  <ion-button expand="block" class="boton-eco" (click)="comprometer(s)">
+                    Me comprometo a hacerlo
+                  </ion-button>
+                }
+              </ion-card-content>
+            </ion-card>
+          } @else {
+            <p class="pista">Elige una categoría para ver qué hacer con ese residuo.</p>
+          }
+        }
+
+        @case ('buscar') {
+          <ion-card class="detalle">
+            <ion-card-header>
+              <ion-card-title>¿Dónde va?</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-searchbar
+                class="buscador"
+                placeholder="Ej: botella, lata, cáscara"
+                [debounce]="200"
+                (ionInput)="buscar($event)">
+              </ion-searchbar>
+
+              @if (busqueda().trim()) {
+                @for (r of resultados(); track r.ejemplo) {
+                  <button
+                    type="button"
+                    class="resultado"
+                    [style.border-left-color]="r.categoria.color"
+                    (click)="verCategoria(r.categoria)">
+                    <ion-icon [name]="r.categoria.icono"></ion-icon>
+                    <span class="texto">
+                      <strong>{{ r.ejemplo }}</strong>
+                      <small>Va en: {{ r.categoria.contenedor }}</small>
+                    </span>
+                  </button>
+                } @empty {
+                  <p class="pista">No encontramos ese residuo. Prueba con otra palabra.</p>
+                }
+              } @else {
+                <p class="pista">Escribe el nombre de un residuo para saber dónde va.</p>
+              }
+            </ion-card-content>
+          </ion-card>
+        }
+
+        @case ('quiz') {
+          <ion-card class="detalle">
+            <ion-card-header>
+              <ion-card-title>Pon a prueba lo que aprendiste</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+
+              @if (quizTerminado()) {
+                <div class="resultado-quiz">
+                  <p class="puntaje-final">{{ puntaje() }} de {{ preguntas().length }}</p>
+                  <p>{{ mensajeFinal() }}</p>
+                  <ion-button expand="block" class="boton-eco" (click)="iniciarQuiz()">
+                    Jugar de nuevo
+                  </ion-button>
+                </div>
+              } @else if (preguntaActual(); as p) {
+                <p class="etiqueta">
+                  Pregunta {{ indice() + 1 }} de {{ preguntas().length }} · Puntaje: {{ puntaje() }}
+                </p>
+                <p class="pregunta">¿En qué contenedor va: <strong>{{ p.residuo }}</strong>?</p>
+
+                <div class="opciones">
+                  @for (c of d.categorias; track c.id) {
+                    <button
+                      type="button"
+                      class="opcion"
+                      [style.background]="c.color"
+                      [class.correcta]="respuesta() !== null && c.id === p.correcta.id"
+                      [class.incorrecta]="respuesta()?.id === c.id && c.id !== p.correcta.id"
+                      [disabled]="respuesta() !== null"
+                      (click)="responder(c)">
+                      <ion-icon [name]="c.icono"></ion-icon>
+                      {{ c.nombre }}
+                    </button>
+                  }
+                </div>
+
+                @if (respuesta(); as r) {
+                  <div class="retro" [class.bien]="r.id === p.correcta.id">
+                    @if (r.id === p.correcta.id) {
+                      <p><strong>¡Correcto!</strong></p>
+                    } @else {
+                      <p><strong>Casi.</strong> Va en: {{ p.correcta.contenedor }}</p>
+                    }
+                    <p>{{ p.correcta.accion }}</p>
+                  </div>
+
+                  <ion-button expand="block" class="boton-eco" (click)="siguiente()">
+                    {{ indice() + 1 === preguntas().length ? 'Ver resultado' : 'Siguiente' }}
+                  </ion-button>
+                }
+              }
+
+            </ion-card-content>
+          </ion-card>
+        }
+
+        @case ('progreso') {
+          <ion-card class="detalle">
+            <ion-card-header>
+              <ion-card-title>Mi progreso</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              <ion-progress-bar class="barra" [value]="progreso()"></ion-progress-bar>
+              <p class="porcentaje">
+                {{ compromisos().length }} de {{ d.categorias.length }} compromisos ({{ porcentaje() }}%)
+              </p>
+
+              @if (misCompromisos().length > 0) {
+                @for (c of misCompromisos(); track c.id) {
+                  <div class="compromiso" [style.border-left-color]="c.color">
+                    <div class="texto">
+                      <strong>{{ c.nombre }}</strong>
+                      <p>{{ c.accion }}</p>
+                    </div>
+                    <ion-button fill="clear" size="small" color="medium" (click)="quitarCompromiso(c)">
+                      Quitar
+                    </ion-button>
+                  </div>
+                }
+
+                @if (progreso() === 1) {
+                  <p class="gracias">¡Completaste todos tus compromisos! 🌱</p>
+                }
+              } @else {
+                <p class="pista">
+                  Aún no tienes compromisos. Ve a "Aprender", elige una categoría y pulsa "Me comprometo a hacerlo".
+                </p>
+              }
+            </ion-card-content>
+          </ion-card>
+        }
+
+      }
+
+    }
+
+  </main>
+</ion-content>

@@ -1,0 +1,59 @@
+{
+  "problema": {
+    "titulo": "¿Por qué separar los residuos?",
+    "descripcion": "Cuando todo se mezcla en una sola funda, el plástico, el papel y el vidrio que se podrían reciclar terminan en el botadero junto con la comida. Separar en casa permite que los materiales vuelvan a usarse y reduce la basura que contamina el suelo y el agua.",
+    "cifra": "Separar bien en casa es el primer paso del reciclaje."
+  },
+  "categorias": [
+    {
+      "id": "plastico",
+      "nombre": "Plástico",
+      "icono": "water-outline",
+      "color": "#bae6fd",
+      "contenedor": "Contenedor de plásticos",
+      "ejemplos": ["Botellas de agua o gaseosa", "Envases de shampoo", "Fundas limpias", "Tapas de botella"],
+      "accion": "Enjuaga y seca el envase, aplástalo para que ocupe menos espacio y deposítalo en el contenedor de plásticos.",
+      "dato": "Una botella de plástico puede tardar cientos de años en degradarse."
+    },
+    {
+      "id": "papel",
+      "nombre": "Papel y cartón",
+      "icono": "newspaper-outline",
+      "color": "#fde68a",
+      "contenedor": "Contenedor de papel y cartón",
+      "ejemplos": ["Cuadernos y hojas", "Cajas de cartón", "Periódicos", "Sobres"],
+      "accion": "Mantén el papel y el cartón secos y limpios, y aplana las cajas antes de depositarlas.",
+      "dato": "Reciclar papel ayuda a reducir la tala de árboles."
+    },
+    {
+      "id": "vidrio",
+      "nombre": "Vidrio",
+      "icono": "wine-outline",
+      "color": "#bbf7d0",
+      "contenedor": "Contenedor de vidrio",
+      "ejemplos": ["Botellas de vidrio", "Frascos de conservas", "Frascos de perfume vacíos"],
+      "accion": "Enjuaga el frasco, quítale la tapa y deposítalo entero, sin romperlo, en el contenedor de vidrio.",
+      "dato": "El vidrio se puede reciclar muchas veces sin perder su calidad."
+    },
+    {
+      "id": "organico",
+      "nombre": "Orgánico",
+      "icono": "leaf-outline",
+      "color": "#fed7aa",
+      "contenedor": "Recipiente de residuos orgánicos",
+      "ejemplos": ["Cáscaras de fruta y verdura", "Restos de comida", "Cáscaras de huevo", "Posos de café"],
+      "accion": "Guarda las cáscaras y restos de comida en un recipiente aparte, sin mezclarlos con plástico ni papel.",
+      "dato": "Los residuos orgánicos pueden convertirse en compost, un abono natural para las plantas."
+    },
+    {
+      "id": "metal",
+      "nombre": "Metal",
+      "icono": "beer-outline",
+      "color": "#ddd6fe",
+      "contenedor": "Contenedor de metales",
+      "ejemplos": ["Latas de atún", "Latas de bebidas", "Tapas metálicas"],
+      "accion": "Enjuaga la lata, aplástala para que ocupe menos espacio y deposítala en el contenedor de metales.",
+      "dato": "El aluminio se puede reciclar una y otra vez."
+    }
+  ]
+}

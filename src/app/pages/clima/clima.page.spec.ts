@@ -1,13 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ClimaPage } from './clima.page';
 
-import { HomePage } from './home.page';
+describe('ClimaPage', () => {
+  let component: ClimaPage;
+  let fixture: ComponentFixture<ClimaPage>;
 
-describe('HomePage', () => {
-  let component: HomePage;
-  let fixture: ComponentFixture<HomePage>;
-
-  beforeEach(async () => {
-    fixture = TestBed.createComponent(HomePage);
+  beforeEach(() => {
+    fixture = TestBed.createComponent(ClimaPage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
